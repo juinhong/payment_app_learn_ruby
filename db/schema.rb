@@ -10,12 +10,23 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_25_111551) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_27_065642) do
+  create_table "merchants", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "email"
+    t.string "name"
+    t.datetime "updated_at", null: false
+  end
+
   create_table "payments", force: :cascade do |t|
     t.integer "amount"
     t.datetime "created_at", null: false
     t.string "currency"
+    t.integer "merchant_id"
     t.string "status"
     t.datetime "updated_at", null: false
+    t.index ["merchant_id"], name: "index_payments_on_merchant_id"
   end
+
+  add_foreign_key "payments", "merchants"
 end
