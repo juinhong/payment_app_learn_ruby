@@ -9,7 +9,7 @@ Rails.application.routes.draw do
   # root "posts#index"
 
   resources :payments do
-    resources :refunds, only: [:create]
+    resources :refunds, only: [ :create ]
   end
 
   post "/webhooks", to: "webhooks#receive"

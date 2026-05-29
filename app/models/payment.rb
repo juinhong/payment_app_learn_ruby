@@ -1,6 +1,6 @@
 class Payment < ApplicationRecord
   include Auditable
-  
+
   belongs_to :merchant
   has_many :refunds
 
