@@ -8,5 +8,9 @@ Rails.application.routes.draw do
   # Defines the root path route ("/")
   # root "posts#index"
 
-  resources :payments
+  resources :payments do
+    resources :refunds, only: [:create]
+  end
+
+  post "/webhooks", to: "webhooks#receive"
 end

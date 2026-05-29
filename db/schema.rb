@@ -10,7 +10,15 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_05_27_065642) do
+ActiveRecord::Schema[8.1].define(version: 2026_05_29_031111) do
+  create_table "idempotency_keys", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.string "key"
+    t.text "response"
+    t.integer "status_code"
+    t.datetime "updated_at", null: false
+  end
+
   create_table "merchants", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "email"
@@ -28,5 +36,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_05_27_065642) do
     t.index ["merchant_id"], name: "index_payments_on_merchant_id"
   end
 
+  create_table "refunds", force: :cascade do |t|
+    t.integer "amount"
+    t.datetime "created_at", null: false
+    t.integer "payment_id", null: false
+    t.string "status"
+    t.datetime "updated_at", null: false
+    t.index ["payment_id"], name: "index_refunds_on_payment_id"
+  end
+
   add_foreign_key "payments", "merchants"
+  add_foreign_key "refunds", "payments"
 end

@@ -12,11 +12,15 @@ class PaymentsController < ApplicationController
   end
 
   def create
-    payment = Payment.new(payment_params)
-    if payment.save
-      render json: payment, status: :created
+    result = PaymentProcessor.new(
+      payment_params,
+      idempotency_key: request.headers["Idempotency-Key"]
+    ).call
+
+    if result[:success]
+      render json: result[:payment], status: :created
     else
-      render json: { errors: payment.errors.full_messages }, status: :unprocessable_content
+      render json: { errors: result[:errors] }, status: :unprocessable_content
     end
   end
 

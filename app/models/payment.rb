@@ -1,5 +1,8 @@
 class Payment < ApplicationRecord
+  include Auditable
+  
   belongs_to :merchant
+  has_many :refunds
 
   before_save :normalize_currency
   after_create :log_payment
