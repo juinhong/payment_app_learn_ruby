@@ -49,4 +49,8 @@ group :development, :test do
   gem "rubocop-rails-omakase", require: false
 
   gem 'rspec-rails', group: [:development, :test]
+
+  group :development, :test do
+    gem 'factory_bot_rails'
+  end
 end

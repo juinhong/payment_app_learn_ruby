@@ -1,6 +1,6 @@
 class PaymentsController < ApplicationController
   before_action :validate_auth
-  before_action :set_payment, only: [:show]
+  before_action :set_payment, only: [:show, :update, :destroy]
 
   def index
     payments = Payment.all
@@ -16,14 +16,29 @@ class PaymentsController < ApplicationController
     if payment.save
       render json: payment, status: :created
     else
-      render json: { errors: payment.errors.full_messages }, status: :unprocessable_entity
+      render json: { errors: payment.errors.full_messages }, status: :unprocessable_content
     end
+  end
+
+  def update
+    if @payment.update(payment_params)
+      render json: @payment
+    else
+      render json: { errors: @payment.errors.full_messages }, status: :unprocessable_content
+    end
+  end
+
+  def destroy
+    @payment.destroy
+    render json: { message: "Payment deleted" }
   end
 
   private
 
   def set_payment
     @payment = Payment.find(params[:id])
+  rescue ActiveRecord::RecordNotFound
+    render json: { error: "Payment not found" }, status: :not_found
   end
 
   def validate_auth
@@ -34,6 +49,6 @@ class PaymentsController < ApplicationController
   end
 
   def payment_params
-    params.require(:payment).permit(:amount, :currency, :status)
+    params.require(:payment).permit(:amount, :currency, :status, :merchant_id)
   end
 end
