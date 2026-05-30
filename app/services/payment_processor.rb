@@ -14,6 +14,8 @@ class PaymentProcessor
 
     payment = Payment.new(@params)
     if payment.save
+      PaymentNotificationJob.perform_later(payment.id)
+      
       # Store idempotency key
       if @idempotency_key
         IdempotencyKey.create(
